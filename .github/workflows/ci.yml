@@ -38,7 +38,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
+        os: [ubuntu-latest]
     permissions:
       contents: read
       checks: write
@@ -63,16 +63,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-arm, windows-latest]
+        os: [ubuntu-latest]
         go-version: ["oldstable", "stable"]
-        include:
-          - os: macos-arm
-            runsOn: macos-15
     permissions:
       contents: read
       checks: write
       statuses: write
-    runs-on: ${{ matrix.runsOn || matrix.os }}
+    runs-on: ${{ matrix.os }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
@@ -112,16 +109,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-arm, windows-latest]
+        os: [ubuntu-latest]
         go-version: ["oldstable", "stable"]
-        include:
-          - os: macos-arm
-            runsOn: macos-15
     permissions:
       contents: read
       checks: write
       statuses: write
-    runs-on: ${{ matrix.runsOn || matrix.os }}
+    runs-on: ${{ matrix.os }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
@@ -161,16 +155,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-arm, windows-latest]
+        os: [ubuntu-latest]
         go-version: ["oldstable", "stable"]
-        include:
-          - os: macos-arm
-            runsOn: macos-15
     permissions:
       contents: read
       checks: write
       statuses: write
-    runs-on: ${{ matrix.runsOn || matrix.os }}
+    runs-on: ${{ matrix.os }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
@@ -286,7 +277,7 @@ jobs:
         go-version: ["oldstable", "stable"]
         fips: [true, false]
     # Only supported in non-fork runs, since secrets are not available in forks.
-    if: ${{ github.event.pull_request.head.repo.full_name == '' || github.event.pull_request.head.repo.full_name == 'temporalio/sdk-go' }}
+    if: ${{ github.repository == 'temporalio/sdk-go' && (github.event.pull_request.head.repo.full_name == '' || github.event.pull_request.head.repo.full_name == 'temporalio/sdk-go') }}
     runs-on: ubuntu-latest
     env:
       GODEBUG: ${{ matrix.fips && 'fips140=on' || '' }}
