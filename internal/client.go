@@ -953,7 +953,7 @@ type (
 
 		// Optional: Sets DataConverter to customize serialization/deserialization of arguments in Temporal
 		//
-		// default: defaultDataConverter, an combination of google protobuf converter, gogo protobuf converter and json converter
+		// default: defaultDataConverter, a combination of google protobuf converter and json converter
 		DataConverter converter.DataConverter
 
 		// Optional: Sets FailureConverter to customize serialization/deserialization of errors.
