@@ -47,11 +47,13 @@ const payloadWarningMessage = "[TMPRL1103] Attempted to upload payloads with siz
 
 func (ts *PayloadLimitsTestSuite) SetupSuite() {
 	ts.Assertions = require.New(ts.T())
-	ts.config = NewConfig(
-		WithNamespace("payload-limits-namespace"),
+	ts.config = NewConfig(WithNamespace("payload-limits-namespace"))
+	// Applied after NewConfig so that SERVICE_ADDR and SERVICE_HTTP_ADDR cannot
+	// replace the addresses of this suite's own server.
+	applyConfigCallbacks(&ts.config, []ConfigureConfigCallback{
 		WithServiceAddr("127.0.0.1:7234"),
 		WithServiceHTTPAddr("127.0.0.1:7244"),
-	)
+	})
 
 	_, httpPort, err := net.SplitHostPort(ts.config.ServiceHTTPAddr)
 	ts.NoError(err)

@@ -77,8 +77,10 @@ func (ts *ConfigAndClientSuiteBase) initConfig() {
 
 func newDefaultConfig() Config {
 	return Config{
-		ServiceAddr:             client.DefaultHostPort,
-		ServiceHTTPAddr:         "localhost:7243",
+		// An IP address, because dialing localhost depends on name resolution,
+		// which can stall.
+		ServiceAddr:             "127.0.0.1:7233",
+		ServiceHTTPAddr:         "127.0.0.1:7243",
 		maxWorkflowCacheSize:    10000,
 		Namespace:               "integration-test-namespace",
 		ShouldRegisterNamespace: true,
